@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>Teen2Teen 2 - Units 1-3 Listening Exam | Ms. Ramezanzadeh</title>
+<style>
+*{box-sizing:border-box;user-select:none;-webkit-user-select:none}
+input{user-select:text;-webkit-user-select:text}
+body{margin:0;font-family:Segoe UI,Tahoma,sans-serif;background:#f4f6f9;color:#1e293b;line-height:1.6}
+.wrap{max-width:780px;margin:18px auto;padding:0 12px}
+.card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 4px 12px rgba(0,0,0,.07);border:1px solid #e2e8f0}
+.head{text-align:center;border-bottom:2px solid #0f766e;padding-bottom:12px;margin-bottom:18px}
+.head h1{margin:0;font-size:1.3rem;color:#0f766e}
+.head p{margin:4px 0 0;font-weight:600;color:#475569;font-size:.9rem}
+.bar{position:sticky;top:0;z-index:99;background:#0f766e;color:#fff;padding:10px 14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.timer{font-size:1.05rem;font-weight:800;background:rgba(255,255,255,.18);padding:4px 10px;border-radius:6px}
+.red{background:#dc2626!important}
+.aud-box{background:#f0fdfa;border:1px solid #99f6e4;border-radius:10px;padding:14px;margin-bottom:18px;text-align:center}
+.aud-btn{background:#0f766e;color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer}
+.aud-btn:disabled{background:#94a3b8;cursor:not-allowed}
+.sec{background:#f1f5f9;border-left:4px solid #0f766e;padding:7px 11px;font-weight:700;color:#0f766e;margin:20px 0 12px}
+.q{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #e2e8f0}
+.qt{font-weight:600;margin-bottom:7px}
+.opt{display:block;padding:8px 11px;margin:5px 0;border:1px solid #cbd5e1;border-radius:8px;cursor:pointer}
+.opt input{margin-right:8px}
+.tf-row{display:flex;gap:10px;margin-top:6px}
+.tf-row .opt{flex:1;text-align:center;margin:0}
+.txt{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:1rem;margin-top:5px}
+.btn{background:#0f766e;color:#fff;border:none;padding:13px;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;width:100%;margin-top:14px}
+.hide{display:none!important}
+.score-box{background:#ecfdf5;border:2px solid #10b981;border-radius:12px;padding:16px;margin:14px 0}
+.score-big{font-size:1.8rem;font-weight:900;color:#065f46}
+.pill{display:inline-block;background:#dcfce7;color:#166534;border:1px solid #86efac;padding:6px 14px;border-radius:99px;font-weight:700;font-size:.88rem;margin:8px 0}
+.pill.lock{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.ans-list{text-align:left;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.88rem;line-height:1.7}
+.rst{margin-top:20px;background:transparent;color:#94a3b8;border:1px solid #e2e8f0;padding:5px 11px;border-radius:6px;font-size:.78rem;cursor:pointer}
+</style>
+</head>
+<body oncontextmenu="return false;">
+<div class="wrap">
+  <div id="pStart" class="card">
+    <div class="head">
+      <h1>TEEN2TEEN 2 — UNITS 1–3 LISTENING EXAM</h1>
+      <p>Teacher: Ms. Ramezanzadeh • Listening Test B</p>
+    </div>
+    <ul style="padding-left:18px;color:#334155;margin-bottom:16px">
+      <li><strong>Open in Chrome or Safari</strong> (do not open inside Bale).</li>
+      <li>Time: <strong>10 Minutes</strong> | <strong>12 Questions</strong> (1 point each).</li>
+      <li>You can listen to the audio <strong>only 2 times</strong>.</li>
+      <li><strong>Strict Anti-Cheat:</strong> Once you click Start, closing, refreshing, or switching tabs/apps will <strong>immediately lock your exam</strong>.</li>
+    </ul>
+    <label for="sName" style="font-weight:700">Enter Your Full Name (English):</label>
+    <input type="text" id="sName" class="txt" placeholder="e.g., Ali Rezaei" autocomplete="off">
+    <p id="err" style="color:#dc2626;font-size:.88rem;display:none">Please enter your full name first.</p>
+    <button type="button" id="btnStart" class="btn" onclick="startNow()">Start Listening Exam</button>
+    <div id="codeCheck" style="margin-top:10px;text-align:center;font-size:.76rem;color:#94a3b8">Checking script...</div>
+  </div>
+
+  <div id="pExam" class="hide">
+    <div class="bar">
+      <div><div style="font-size:.78rem;opacity:.9">Teacher: Ms. Ramezanzadeh</div><div id="showName" style="font-weight:700"></div></div>
+      <div class="timer" id="tBox">10:00</div>
+    </div>
+    <div class="card">
+      <div class="aud-box">
+        <div style="font-weight:700;color:#0f766e;margin-bottom:6px">Conversation Audio (Molly &amp; Luke)</div>
+        <audio id="aud" src="audio.mp3" preload="auto"></audio>
+        <button type="button" id="btnPlay" class="aud-btn" onclick="playAudio()">▶ Play Audio (2 Plays Left)</button>
+        <div id="audStat" style="font-size:.82rem;color:#475569;margin-top:6px">Click Play to listen carefully.</div>
+      </div>
+
+      <div class="sec">Part A: Choose the correct answer (7 Points)</div>
+      <div class="q"><div class="qt">1. What is Molly learning this year?</div><label class="opt"><input type="radio" name="q1" value="A"> A) Italian</label><label class="opt"><input type="radio" name="q1" value="B"> B) The guitar</label><label class="opt"><input type="radio" name="q1" value="C"> C) Soccer</label></div>
+      <div class="q"><div class="qt">2. Where is Molly going right now?</div><label class="opt"><input type="radio" name="q2" value="A"> A) To her guitar lesson</label><label class="opt"><input type="radio" name="q2" value="B"> B) To Sam’s house</label><label class="opt"><input type="radio" name="q2" value="C"> C) To school band practice</label></div>
+      <div class="q"><div class="qt">3. Can Molly play the guitar very well?</div><label class="opt"><input type="radio" name="q3" value="A"> A) Yes, she plays in the school band.</label><label class="opt"><input type="radio" name="q3" value="B"> B) Yes, she is very good at it.</label><label class="opt"><input type="radio" name="q3" value="C"> C) No, she can’t. She is just starting.</label></div>
+      <div class="q"><div class="qt">4. What language is Luke learning this year?</div><label class="opt"><input type="radio" name="q4" value="A"> A) German</label><label class="opt"><input type="radio" name="q4" value="B"> B) Spanish</label><label class="opt"><input type="radio" name="q4" value="C"> C) Italian</label></div>
+      <div class="q"><div class="qt">5. Who is teaching Luke?</div><label class="opt"><input type="radio" name="q5" value="A"> A) His teacher at school</label><label class="opt"><input type="radio" name="q5" value="B"> B) His uncle at home</label><label class="opt"><input type="radio" name="q5" value="C"> C) His brother</label></div>
+      <div class="q"><div class="qt">6. Who is playing on the school soccer team this year?</div><label class="opt"><input type="radio" name="q6" value="A"> A) Luke</label><label class="opt"><input type="radio" name="q6" value="B"> B) Molly</label><label class="opt"><input type="radio" name="q6" value="C"> C) Luke’s brother</label></div>
+      <div class="q"><div class="qt">7. Where is Luke going now?</div><label class="opt"><input type="radio" name="q7" value="A"> A) To Sam’s house</label><label class="opt"><input type="radio" name="q7" value="B"> B) To soccer practice</label><label class="opt"><input type="radio" name="q7" value="C"> C) Home</label></div>
+
+      <div class="sec">Part B: Choose True (T) or False (F) (5 Points)</div>
+      <div class="q"><div class="qt">8. Molly is playing in the school band this year.</div><div class="tf-row"><label class="opt"><input type="radio" name="q8" value="True"> True</label><label class="opt"><input type="radio" name="q8" value="False"> False</label></div></div>
+      <div class="q"><div class="qt">9. Luke is taking music lessons.</div><div class="tf-row"><label class="opt"><input type="radio" name="q9" value="True"> True</label><label class="opt"><input type="radio" name="q9" value="False"> False</label></div></div>
+      <div class="q"><div class="qt">10. Luke’s uncle is Italian.</div><div class="tf-row"><label class="opt"><input type="radio" name="q10" value="True"> True</label><label class="opt"><input type="radio" name="q10" value="False"> False</label></div></div>
+      <div class="q"><div class="qt">11. Luke can play soccer very well.</div><div class="tf-row"><label class="opt"><input type="radio" name="q11" value="True"> True</label><label class="opt"><input type="radio" name="q11" value="False"> False</label></div></div>
+      <div class="q" style="border:none"><div class="qt">12. Molly and Luke want to get together sometime.</div><div class="tf-row"><label class="opt"><input type="radio" name="q12" value="True"> True</label><label class="opt"><input type="radio" name="q12" value="False"> False</label></div></div>
+
+      <button type="button" id="btnSub" class="btn" onclick="submitNow(false)">Submit Listening Exam</button>
+    </div>
+  </div>
+
+  <div id="pRes" class="card hide" style="text-align:center">
+    <div class="head"><h1 id="rHead">LISTENING EXAM RESULT</h1><p>Teacher: Ms. Ramezanzadeh • Teen2Teen 2 (Units 1–3)</p></div>
+    <div style="font-size:1.15rem;font-weight:800;color:#0f172a" id="rName"></div>
+    <div style="color:#64748b;font-size:.88rem;margin-top:2px" id="rTime"></div>
+    <div id="scoreCard" class="score-box">
+      <div style="font-size:.85rem;font-weight:700;color:#047857">FINAL SCORE</div>
+      <div class="score-big" id="rScore"></div>
+    </div>
+    <div class="pill" id="rPill">Take a screenshot &amp; send it to Ms. Ramezanzadeh</div>
+    <p id="rMsg" style="margin-top:8px;color:#334155;font-size:.9rem">Your answers are recorded below. Please take a full screenshot of this page and send it to your teacher.</p>
+    <div id="ansBox" class="ans-list"></div>
+    <button type="button" id="btnRst" class="rst" onclick="resetNow()">Teacher Reset</button>
+  </div>
+</div>
+
+<script>
+var PIN="2026",KEY="rz_t2t2_u1_3_list_v1",TOTAL=600,rem=600,tmr=null,started=false,done=false,plays=0;
+document.getElementById("codeCheck").textContent="Code Status: Ready (Strict Lock - v1)";
+
+function lockExam(reason){
+  if(done)return;
+  done=true;clearInterval(tmr);
+  var au=document.getElementById("aud");if(au)au.pause();
+  var n=document.getElementById("sName").value.trim()||"Student";
+  var ts=new Date().toLocaleString();
+  try{localStorage.setItem(KEY,JSON.stringify({name:n,time:ts,status:"locked",reason:reason}));}catch(e){}
+  showLocked(n,ts,reason);
+}
+
+function showLocked(n,t,rsn){
+  document.getElementById("pStart").classList.add("hide");
+  document.getElementById("pExam").classList.add("hide");
+  document.getElementById("pRes").classList.remove("hide");
+  document.getElementById("rHead").textContent="EXAM LOCKED";
+  document.getElementById("rName").textContent="Student: "+n;
+  document.getElementById("rTime").textContent="Locked at: "+t;
+  document.getElementById("scoreCard").classList.add("hide");
+  document.getElementById("ansBox").classList.add("hide");
+  var p=document.getElementById("rPill");p.textContent="Locked: "+rsn;p.classList.add("lock");
+  document.getElementById("rMsg").textContent="You left, closed, or refreshed the exam page after starting. Your attempt is locked. Contact Ms. Ramezanzadeh.";
+}
+
+function showSubmitted(o){
+  document.getElementById("pStart").classList.add("hide");
+  document.getElementById("pExam").classList.add("hide");
+  document.getElementById("pRes").classList.remove("hide");
+  document.getElementById("rHead").textContent="LISTENING EXAM RESULT";
+  document.getElementById("rName").textContent="Student: "+o.name;
+  document.getElementById("rTime").textContent="Submitted: "+o.time+" | Duration: "+o.dur;
+  document.getElementById("scoreCard").classList.remove("hide");
+  document.getElementById("rScore").textContent=o.score+" / 12";
+  var p=document.getElementById("rPill");p.textContent="Screenshot this page & send to Ms. Ramezanzadeh";p.classList.remove("lock");
+  document.getElementById("ansBox").classList.remove("hide");
+  document.getElementById("ansBox").innerHTML=o.html;
+}
+
+try{
+  var sv=localStorage.getItem(KEY);
+  if(sv){
+    var o=JSON.parse(sv);
+    if(o.status==="submitted")showSubmitted(o);
+    else showLocked(o.name,o.time,o.reason||"Page Closed or Refreshed");
+  }
+}catch(e){}
+
+function startNow(){
+  var n=document.getElementById("sName").value.trim();
+  if(n.length<2){document.getElementById("err").style.display="block";return;}
+  document.getElementById("err").style.display="none";
+  document.getElementById("showName").textContent="Student: "+n;
+  try{localStorage.setItem(KEY,JSON.stringify({name:n,time:new Date().toLocaleString(),status:"started",reason:"Page Closed or Refreshed"}));}catch(e){}
+  started=true;
+  document.getElementById("pStart").classList.add("hide");
+  document.getElementById("pExam").classList.remove("hide");
+  tmr=setInterval(function(){
+    if(done)return;
+    rem--;
+    var m=Math.floor(rem/60),s=rem%60,b=document.getElementById("tBox");
+    b.textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    if(rem<=60)b.classList.add("red");
+    if(rem<=0){clearInterval(tmr);submitNow(true);}
+  },1000);
+}
+
+document.addEventListener("visibilitychange",function(){
+  if(started&&!done&&document.hidden){
+    lockExam("Switched Tab or Minimized App");
+  }
+});
+
+window.addEventListener("blur",function(){
+  if(started&&!done){
+    setTimeout(function(){if(started&&!done&&!document.hasFocus())lockExam("Left Exam Window");},400);
+  }
+});
+
+function playAudio(){
+  var au=document.getElementById("aud"),bt=document.getElementById("btnPlay"),st=document.getElementById("audStat");
+  if(plays>=2)return;
+  plays++;
+  bt.disabled=true;
+  bt.textContent="🔊 Playing Audio ("+plays+"/2)...";
+  st.textContent="Listening in progress...";
+  au.currentTime=0;
+  au.play().catch(function(){
+    plays--;bt.disabled=false;bt.textContent="▶ Play Audio ("+(2-plays)+" Plays Left)";
+    st.textContent="Tap Play again to start audio.";
+  });
+  au.onended=function(){
+    if(plays<2){
+      bt.disabled=false;
+      bt.textContent="▶ Play Audio (1 Play Left)";
+      st.textContent="First play finished. You can listen 1 more time.";
+    }else{
+      bt.disabled=true;
+      bt.textContent="Audio Finished (0 Plays Left)";
+      st.textContent="You have used both plays.";
+    }
+  };
+}
+
+function rv(nm){var e=document.querySelector('input[name="'+nm+'"]:checked');return e?e.value:"No Answer";}
+
+function submitNow(auto){
+  if(done)return;
+  if(!auto&&!confirm("Are you sure you want to submit your Listening Exam?"))return;
+  done=true;clearInterval(tmr);
+  var au=document.getElementById("aud");if(au)au.pause();
+  var n=document.getElementById("sName").value.trim();
+  var keys={q1:"B",q2:"A",q3:"C",q4:"C",q5:"B",q6:"C",q7:"A",q8:"False",q9:"False",q10:"True",q11:"False",q12:"True"};
+  var sc=0,lines=[];
+  for(var i=1;i<=12;i++){
+    var q="q"+i,ans=rv(q),ok=(ans===keys[q]);
+    if(ok)sc++;
+    lines.push("<strong>Q"+i+":</strong> "+ans+" "+(ok?"✅":"❌ <span style='color:#64748b'>(Key: "+keys[q]+")</span>"));
+  }
+  var sp=TOTAL-Math.max(rem,0);
+  var dur=(Math.floor(sp/60)<10?"0":"")+Math.floor(sp/60)+":"+(sp%60<10?"0":"")+(sp%60)+(auto?" (Auto)":"");
+  var ts=new Date().toLocaleString();
+  var html="<div style='font-weight:700;margin-bottom:6px;color:#0f766e'>Recorded Answers Summary:</div>"+lines.join("<br>");
+  var obj={name:n,time:ts,dur:dur,score:sc,html:html,status:"submitted"};
+  try{localStorage.setItem(KEY,JSON.stringify(obj));}catch(e){}
+  showSubmitted(obj);
+}
+
+function resetNow(){
+  var c=prompt("Enter Teacher Reset PIN:");
+  if(c===PIN){try{localStorage.removeItem(KEY);}catch(e){}location.reload();}
+  else if(c!==null)alert("Incorrect PIN.");
+}
+</script>
+</body>
+</html>
